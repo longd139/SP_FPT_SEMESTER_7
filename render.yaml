@@ -1,20 +1,30 @@
 services:
   - type: web
-    name: fpt-ky7-api
+    name: fpt-ky7-backend
     runtime: node
-    plan: free
-    branch: main
     rootDir: backend
-    autoDeployTrigger: commit
-    buildCommand: npm ci --include=dev && npm run build
+    plan: free
+    buildCommand: npm ci && npm run build
     startCommand: npm start
     healthCheckPath: /healthz
     envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TIMEZONE
+        value: Asia/Ho_Chi_Minh
+      - key: MCP_LOCAL_ENABLED
+        value: "false"
       - key: CORS_ORIGIN
         sync: false
       - key: SUPABASE_URL
         sync: false
       - key: SUPABASE_ANON_KEY
         sync: false
-      - key: MCP_LOCAL_ENABLED
-        value: "false"
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: PUBLIC_API_URL
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini

@@ -4,35 +4,49 @@ import { z } from 'zod';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { requireAuth, type AuthenticatedRequest } from './middleware/auth.js';
 import { calculateCourseGrades } from './lib/gradeCalculator.js';
-import { APP_TIMEZONE, getTodayHoChiMinh } from './lib/timezone.js';
-import { getSupabaseConfig } from './lib/supabase.js';
 import { createUserMcpServer, MCP_TOOLS_CATALOG } from './mcp/server.js';
+import { createDeadlinesRouter } from './routes/deadlines.js';
+
+function parseAllowedOrigins(): string[] {
+  const raw = process.env.CORS_ORIGIN?.trim();
+  if (raw) {
+    return raw
+      .split(',')
+      .map((origin) => origin.trim().replace(/\/+$/, ''))
+      .filter((origin) => origin.length > 0 && origin !== '*');
+  }
+  return process.env.NODE_ENV === 'production' ? [] : ['http://localhost:5173'];
+}
 
 export function createApp() {
   const app = express();
-  const corsOrigin = process.env.CORS_ORIGIN || 'http://localhost:5173';
+  app.set('trust proxy', 1);
 
-  app.use(cors({ origin: corsOrigin, credentials: true }));
+  const allowedOrigins = new Set(parseAllowedOrigins());
+
+  app.use(
+    cors({
+      origin(origin, callback) {
+        if (!origin) {
+          callback(null, true);
+          return;
+        }
+        const normalized = origin.trim().replace(/\/+$/, '');
+        if (allowedOrigins.has(normalized)) {
+          callback(null, true);
+          return;
+        }
+        callback(new Error('Origin not allowed by CORS'));
+      },
+      credentials: true,
+    })
+  );
   app.use(express.json({ limit: '2mb' }));
 
-  app.get('/healthz', async (_req, res) => {
-    const { url } = getSupabaseConfig();
-    let supabaseReachable = false;
-    try {
-      const resp = await fetch(`${url}/auth/v1/health`);
-      supabaseReachable = resp.ok;
-    } catch {
-      supabaseReachable = false;
-    }
+  app.use('/api/deadlines', createDeadlinesRouter());
 
-    res.json({
-      ok: true,
-      service: 'fpt-ky7-api',
-      timezone: APP_TIMEZONE,
-      today: getTodayHoChiMinh(),
-      supabaseReachable,
-      mcpLocalEnabled: process.env.MCP_LOCAL_ENABLED !== 'false',
-    });
+  app.get('/healthz', (_req, res) => {
+    res.status(200).json({ ok: true, status: 'healthy' });
   });
 
   app.get('/api/me', requireAuth, async (req: AuthenticatedRequest, res) => {
@@ -160,11 +174,15 @@ export function createApp() {
         .limit(20),
     ]);
 
+    const publicBaseUrl =
+      process.env.PUBLIC_API_URL?.trim().replace(/\/+$/, '') ||
+      `${req.protocol}://${req.get('host') || `localhost:${process.env.PORT || 4000}`}`;
+
     res.json({
       enabled,
-      mode: 'local',
+      mode: process.env.NODE_ENV === 'production' ? 'production' : 'local',
       chatgptWebConnected: false,
-      endpoint: `http://localhost:${process.env.PORT || 4000}/mcp`,
+      endpoint: `${publicBaseUrl}/mcp`,
       tools: MCP_TOOLS_CATALOG,
       proposals: proposals ?? [],
       auditLogs: logs ?? [],
