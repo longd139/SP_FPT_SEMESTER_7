@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { AccountAvatar } from './AccountAvatar';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Hôm nay', icon: 'today', end: true },
@@ -59,9 +60,7 @@ export function AppShell() {
           onClick={() => dialogRef.current?.showModal()}
           className="flex items-center gap-2 px-2.5 py-1.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest"
         >
-          <span className="w-7 h-7 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center">
-            {initials}
-          </span>
+          <AccountAvatar user={user} initials={initials} className="w-7 h-7 font-label text-label-md" />
           <span className="font-label text-label-md text-light-on-surface max-w-[120px] truncate">
             {displayName}
           </span>
@@ -119,9 +118,7 @@ export function AppShell() {
               className="absolute bottom-full left-0 mb-2 w-64 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-lg z-30"
             >
               <div className="p-3.5 border-b border-light-outline-variant flex items-center gap-3">
-                <span className="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0">
-                  {initials}
-                </span>
+                <AccountAvatar user={user} initials={initials} className="w-9 h-9 font-label text-label-md" />
                 <div className="min-w-0 flex flex-col">
                   <span className="font-label text-label-lg text-light-on-surface truncate">
                     {displayName}
@@ -169,9 +166,7 @@ export function AppShell() {
             className="w-full flex items-center justify-between gap-1.5 px-1.5 py-2 rounded-md hover:bg-light-surface-container text-left transition-colors duration-state-change"
           >
             <span className="flex items-center gap-2 min-w-0">
-              <span className="w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0">
-                {initials}
-              </span>
+              <AccountAvatar user={user} initials={initials} className="w-8 h-8 font-label text-label-md" />
               <span className="min-w-0 flex flex-col">
                 <span className="font-label text-label-lg text-light-on-surface truncate">
                   {displayName}
@@ -241,9 +236,7 @@ export function AppShell() {
           </header>
 
           <div className="flex items-center gap-3.5">
-            <span className="w-12 h-12 rounded-full bg-light-primary text-light-on-primary font-headline text-title-md flex items-center justify-center">
-              {initials}
-            </span>
+            <AccountAvatar user={user} initials={initials} className="w-12 h-12 font-headline text-title-md" />
             <div className="flex flex-col">
               <span className="font-title text-title-md text-light-on-surface">{displayName}</span>
               <span className="font-body text-body-sm text-light-on-surface-variant">{user?.email}</span>
