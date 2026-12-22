@@ -29,26 +29,37 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      if (data.session?.user) {
-        loadProfile(data.session.user.id).finally(() => setLoading(false));
-      } else {
-        setLoading(false);
-      }
-    });
-
+    let active = true;
+    let authEventReceived = false;
     const { data: sub } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      if (!active) return;
+      authEventReceived = true;
       setSession(nextSession);
-      if (nextSession?.user) {
-        loadProfile(nextSession.user.id);
-      } else {
-        setProfile(null);
-      }
+      setLoading(false);
     });
-
-    return () => sub.subscription.unsubscribe();
+    supabase.auth.getSession()
+      .then(({ data, error }) => {
+        if (active && !authEventReceived) setSession(error ? null : data.session);
+      })
+      .catch(() => {
+        if (active && !authEventReceived) setSession(null);
+      })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; sub.subscription.unsubscribe(); };
   }, []);
+
+  // Keep database requests outside the Auth callback: the SDK holds its
+  // session lock while notifying listeners during OAuth initialization.
+  const userId = session?.user.id;
+  useEffect(() => {
+    let active = true;
+    setProfile(null);
+    if (userId) {
+      supabase.from('profiles').select('*').eq('id', userId).maybeSingle()
+        .then(({ data }) => { if (active) setProfile((data as Profile) ?? null); });
+    }
+    return () => { active = false; };
+  }, [userId]);
 
   const signOut = async () => {
     await supabase.auth.signOut();
