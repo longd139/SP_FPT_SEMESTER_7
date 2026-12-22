@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { CreateCourseDialog } from '../components/CreateCourseDialog';
 import { getSignedStudyFileUrl, supabase, uploadPrivateStudyFile } from '../lib/supabase';
 import { calculateCourseGrades } from '../lib/gradeCalculator';
 import { extractTextFromRichContent } from '../components/RichTextEditor';
@@ -9,7 +10,7 @@ import type { Course, GradeItem, MaterialItem, RoadmapItem, StudyNote } from '..
 type TabKey = 'roadmap' | 'materials' | 'grades' | 'notes';
 
 export function CoursesPage() {
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
   const navigate = useNavigate();
 
   const [courses, setCourses] = useState<Course[]>([]);
@@ -22,6 +23,8 @@ export function CoursesPage() {
   const [grades, setGrades] = useState<GradeItem[]>([]);
   const [notes, setNotes] = useState<StudyNote[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [showCreateCourse, setShowCreateCourse] = useState(false);
 
   // Roadmap form
   const [showAddRoadmap, setShowAddRoadmap] = useState(false);
@@ -41,26 +44,34 @@ export function CoursesPage() {
   const loadCourses = useCallback(async () => {
     if (!user) return;
     setLoading(true);
-    const [{ data }, { data: roadmapRows }] = await Promise.all([
-      supabase.from('courses').select('*').order('sort_order'),
-      supabase.from('roadmap_items').select('course_id, status'),
-    ]);
-    const list = (data as Course[]) ?? [];
-    setCourses(list);
+    setLoadError(null);
+    try {
+      const [{ data, error: coursesError }, { data: roadmapRows, error: roadmapError }] = await Promise.all([
+        supabase.from('courses').select('*').order('sort_order'),
+        supabase.from('roadmap_items').select('course_id, status'),
+      ]);
+      if (coursesError) throw coursesError;
+      if (roadmapError) throw roadmapError;
+      const list = (data as Course[]) ?? [];
+      setCourses(list);
 
-    const stats: Record<string, { done: number; total: number }> = {};
-    for (const row of (roadmapRows as Pick<RoadmapItem, 'course_id' | 'status'>[]) ?? []) {
-      const entry = (stats[row.course_id] ??= { done: 0, total: 0 });
-      entry.total += 1;
-      if (row.status === 'done') entry.done += 1;
-    }
-    setRoadmapStats(stats);
+      const stats: Record<string, { done: number; total: number }> = {};
+      for (const row of (roadmapRows as Pick<RoadmapItem, 'course_id' | 'status'>[]) ?? []) {
+        const entry = (stats[row.course_id] ??= { done: 0, total: 0 });
+        entry.total += 1;
+        if (row.status === 'done') entry.done += 1;
+      }
+      setRoadmapStats(stats);
 
-    if (list.length > 0 && !selectedCourseId) {
-      const sdn = list.find((c) => c.code === 'SDN302') || list[0];
-      setSelectedCourseId(sdn.id);
+      if (list.length > 0 && !selectedCourseId) {
+        const sdn = list.find((c) => c.code === 'SDN302') || list[0];
+        setSelectedCourseId(sdn.id);
+      }
+    } catch {
+      setLoadError('Không thể tải danh sách môn học. Vui lòng thử lại.');
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   }, [user, selectedCourseId]);
 
   useEffect(() => {
@@ -211,17 +222,32 @@ export function CoursesPage() {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-1 border-b border-light-outline-variant pb-5">
-        <p className="font-mono text-mono-sm text-light-on-surface-variant">Học kỳ 7 · 5 môn học</p>
+        <p className="font-mono text-mono-sm text-light-on-surface-variant">{profile?.semester || 'Học kỳ 7'} · {courses.length} môn học</p>
         <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface">
           Môn học
         </h1>
+        <button type="button" onClick={() => setShowCreateCourse(true)} disabled={!user || loading}
+          className="self-start mt-3 rounded bg-light-primary px-4 py-2.5 font-label text-label-lg text-light-on-primary disabled:opacity-60">
+          + Thêm môn học
+        </button>
       </header>
 
       {loading ? (
         <p className="text-body-md text-light-on-surface-variant">Đang tải danh sách môn...</p>
+      ) : loadError ? (
+        <div role="alert" className="rounded-lg border border-light-error/30 bg-light-error-container p-5 text-light-on-error-container">
+          <p>{loadError}</p>
+          <button type="button" onClick={loadCourses} className="mt-3 rounded border border-light-outline-variant px-3 py-2">Thử lại</button>
+        </div>
+      ) : courses.length === 0 ? (
+        <div className="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-6">
+          <h2 className="font-headline text-title-lg">Chưa có môn học nào</h2>
+          <p className="mt-2 font-body text-body-md text-light-on-surface-variant">Thêm môn học đầu tiên để bắt đầu lập kế hoạch học tập.</p>
+          <button type="button" onClick={() => setShowCreateCourse(true)} className="mt-4 rounded bg-light-primary px-4 py-2 font-label text-label-md text-light-on-primary">Tạo môn học đầu tiên</button>
+        </div>
       ) : (
         <>
-          {/* 5 Course Cards */}
+          {/* Course Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
             {courses.map((c) => {
               const active = c.id === selectedCourseId;
@@ -766,6 +792,12 @@ export function CoursesPage() {
           )}
         </>
       )}
+      {showCreateCourse && <CreateCourseDialog
+        sortOrder={Math.max(0, ...courses.map(course => course.sort_order)) + 1}
+        existingCodes={courses.map(course => course.code)}
+        onCreated={course => { setCourses(previous => [...previous, course]); setSelectedCourseId(course.id); setActiveTab('roadmap'); }}
+        onClose={() => setShowCreateCourse(false)}
+      />}
     </div>
   );
 }
