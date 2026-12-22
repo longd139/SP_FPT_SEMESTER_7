@@ -24,6 +24,7 @@ export function createUserClient(accessToken: string): SupabaseClient {
 
 export function createAdminClient(): SupabaseClient {
   const { url, serviceRoleKey } = getSupabaseConfig();
+  if (!serviceRoleKey) throw new Error('SUPABASE_SERVICE_ROLE_KEY is required for server workflow writes.');
   return createClient(url, serviceRoleKey, {
     auth: {
       persistSession: false,

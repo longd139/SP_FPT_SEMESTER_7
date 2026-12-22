@@ -1,3 +1,5 @@
+import { requireWorkflowStorage } from './middleware/workflow.js';
+import { workflowTable } from './lib/workflowStore.js';
 import express from 'express';
 import cors from 'cors';
 import { z } from 'zod';
@@ -189,7 +191,7 @@ export function createApp() {
     });
   });
 
-  app.post('/api/mcp/proposals/:id/approve', requireAuth, async (req: AuthenticatedRequest, res) => {
+  app.post('/api/mcp/proposals/:id/approve', requireAuth, requireWorkflowStorage, async (req: AuthenticatedRequest, res) => {
     const { id } = req.params;
     const { data: proposal, error } = await req.supabase!
       .from('mcp_proposals')
@@ -300,12 +302,16 @@ export function createApp() {
     }
 
     const reviewedAt = new Date().toISOString();
-    await req.supabase!
-      .from('mcp_proposals')
+    const { error: reviewError } = await workflowTable(req.user!.id, 'mcp_proposals')
       .update({ status: 'approved', reviewed_at: reviewedAt })
-      .eq('id', id);
+      .eq('id', id)
+      .eq('status', 'pending');
+    if (reviewError) {
+      res.status(500).json({ error: reviewError.message });
+      return;
+    }
 
-    await req.supabase!.from('mcp_audit_logs').insert({
+    const { error: auditError } = await workflowTable(req.user!.id, 'mcp_audit_logs').insert({
       user_id: req.user!.id,
       action: 'proposal_approved',
       entity_type: proposal.proposal_type,
@@ -313,15 +319,18 @@ export function createApp() {
       changes: payload,
       actor: 'user',
     });
+    if (auditError) {
+      res.status(500).json({ error: auditError.message });
+      return;
+    }
 
     res.json({ ok: true, reviewedAt, appliedEntityId });
   });
 
-  app.post('/api/mcp/proposals/:id/reject', requireAuth, async (req: AuthenticatedRequest, res) => {
+  app.post('/api/mcp/proposals/:id/reject', requireAuth, requireWorkflowStorage, async (req: AuthenticatedRequest, res) => {
     const { id } = req.params;
     const reviewedAt = new Date().toISOString();
-    const { data, error } = await req.supabase!
-      .from('mcp_proposals')
+    const { data, error } = await workflowTable(req.user!.id, 'mcp_proposals')
       .update({ status: 'rejected', reviewed_at: reviewedAt })
       .eq('id', id)
       .eq('status', 'pending')
@@ -333,7 +342,7 @@ export function createApp() {
       return;
     }
 
-    await req.supabase!.from('mcp_audit_logs').insert({
+    const { error: auditError } = await workflowTable(req.user!.id, 'mcp_audit_logs').insert({
       user_id: req.user!.id,
       action: 'proposal_rejected',
       entity_type: data.proposal_type,
@@ -341,12 +350,16 @@ export function createApp() {
       changes: { title: data.title },
       actor: 'user',
     });
+    if (auditError) {
+      res.status(500).json({ error: auditError.message });
+      return;
+    }
 
     res.json({ ok: true, reviewedAt });
   });
 
   // Streamable HTTP MCP Endpoint (Local-only for ChatGPT / local MCP clients)
-  app.post('/mcp', requireAuth, async (req: AuthenticatedRequest, res) => {
+  app.post('/mcp', requireAuth, requireWorkflowStorage, async (req: AuthenticatedRequest, res) => {
     if (process.env.MCP_LOCAL_ENABLED === 'false') {
       res.status(503).json({ error: 'MCP local đang tạm tắt.' });
       return;

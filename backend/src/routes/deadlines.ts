@@ -1,3 +1,5 @@
+import { requireWorkflowStorage } from '../middleware/workflow.js';
+import { workflowTable } from '../lib/workflowStore.js';
 import { Router } from 'express';
 import { z } from 'zod';
 import { requireAuth, type AuthenticatedRequest } from '../middleware/auth.js';
@@ -212,7 +214,7 @@ export function createDeadlinesRouter(): Router {
     res.json({ deadline: data });
   });
 
-  router.post('/:id/plan/generate', requireAuth, async (req: AuthenticatedRequest, res) => {
+  router.post('/:id/plan/generate', requireAuth, requireWorkflowStorage, async (req: AuthenticatedRequest, res) => {
     const apiKey = process.env.OPENAI_API_KEY?.trim();
     if (!apiKey) {
       res.status(503).json({
@@ -371,14 +373,16 @@ export function createDeadlinesRouter(): Router {
       generatedAt: new Date().toISOString(),
     };
 
-    await req.supabase!
-      .from('deadline_plan_drafts')
+    const { error: discardError } = await workflowTable(req.user!.id, 'deadline_plan_drafts')
       .update({ status: 'discarded', updated_at: new Date().toISOString() })
       .eq('deadline_id', id)
       .eq('status', 'draft');
+    if (discardError) {
+      res.status(500).json({ error: discardError.message });
+      return;
+    }
 
-    const { data: savedDraft, error: draftErr } = await req.supabase!
-      .from('deadline_plan_drafts')
+    const { data: savedDraft, error: draftErr } = await workflowTable(req.user!.id, 'deadline_plan_drafts')
       .insert({
         user_id: req.user!.id,
         deadline_id: id,
@@ -449,8 +453,13 @@ export function createDeadlinesRouter(): Router {
     res.json({ draft_payload: updatedPayload, conflicts: scheduled.conflicts });
   });
 
-  router.post('/:id/plan/draft', requireAuth, async (req: AuthenticatedRequest, res) => {
+  router.post('/:id/plan/draft', requireAuth, requireWorkflowStorage, async (req: AuthenticatedRequest, res) => {
     const { id } = req.params;
+    const { data: deadline } = await req.supabase!.from('deadlines').select('id').eq('id', id).maybeSingle();
+    if (!deadline) {
+      res.status(404).json({ error: 'Không tìm thấy deadline.' });
+      return;
+    }
     const parsed = draftPayloadSchema.safeParse(req.body.draft_payload);
     if (!parsed.success) {
       res.status(400).json({ error: 'Dữ liệu bản nháp không hợp lệ.', details: parsed.error.flatten() });
@@ -465,8 +474,7 @@ export function createDeadlinesRouter(): Router {
       .maybeSingle();
 
     if (existing) {
-      const { data, error } = await req.supabase!
-        .from('deadline_plan_drafts')
+      const { data, error } = await workflowTable(req.user!.id, 'deadline_plan_drafts')
         .update({ draft_payload: parsed.data, updated_at: new Date().toISOString() })
         .eq('id', existing.id)
         .select()
@@ -479,8 +487,7 @@ export function createDeadlinesRouter(): Router {
       return;
     }
 
-    const { data, error } = await req.supabase!
-      .from('deadline_plan_drafts')
+    const { data, error } = await workflowTable(req.user!.id, 'deadline_plan_drafts')
       .insert({
         user_id: req.user!.id,
         deadline_id: id,
@@ -497,7 +504,7 @@ export function createDeadlinesRouter(): Router {
     res.json({ draft: data });
   });
 
-  router.post('/:id/plan/apply', requireAuth, async (req: AuthenticatedRequest, res) => {
+  router.post('/:id/plan/apply', requireAuth, requireWorkflowStorage, async (req: AuthenticatedRequest, res) => {
     const { id } = req.params;
     const idempotencyKey =
       typeof req.body.idempotency_key === 'string' && req.body.idempotency_key.trim()
@@ -509,6 +516,7 @@ export function createDeadlinesRouter(): Router {
         .from('deadline_plan_drafts')
         .select('id')
         .eq('apply_idempotency_key', idempotencyKey)
+        .eq('deadline_id', id)
         .eq('status', 'applied')
         .maybeSingle();
       if (alreadyApplied) {
@@ -640,8 +648,7 @@ export function createDeadlinesRouter(): Router {
       }
     }
 
-    await req.supabase!
-      .from('deadline_plan_drafts')
+    const { error: applyError } = await workflowTable(req.user!.id, 'deadline_plan_drafts')
       .update({
         status: 'applied',
         apply_idempotency_key: idempotencyKey,
@@ -649,6 +656,10 @@ export function createDeadlinesRouter(): Router {
       })
       .eq('deadline_id', id)
       .eq('status', 'draft');
+    if (applyError) {
+      res.status(500).json({ error: applyError.message });
+      return;
+    }
 
     res.json({
       ok: true,

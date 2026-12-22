@@ -11,6 +11,8 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "test": "vitest run",
+    "test:rls:production": "node scripts/verify-production-rls.mjs",
+    "test:workflow:production": "npm run build && node scripts/verify-workflow-api.mjs",
     "mcp:test": "tsx src/mcp/test-client.ts"
   },
   "dependencies": {

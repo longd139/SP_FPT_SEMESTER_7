@@ -1,0 +1,128 @@
+{
+  "project": "kktbggtksdulwgemmccp",
+  "checkedAt": "2026-12-22T15:12:57.382Z",
+  "checks": [
+    {
+      "route": "/api/deadlines/7aff44c6-4ce0-46d1-a0a0-b0d16dcbbd52/plan/draft",
+      "expected": 404,
+      "passed": true
+    },
+    {
+      "route": "/api/deadlines/7aff44c6-4ce0-46d1-a0a0-b0d16dcbbd52/plan/draft",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "route": "/api/deadlines/7aff44c6-4ce0-46d1-a0a0-b0d16dcbbd52/plan/apply",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "route": "/api/deadlines/7aff44c6-4ce0-46d1-a0a0-b0d16dcbbd52/plan/apply",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "route": "/api/mcp/proposals/b401a4b0-956c-494f-a9d2-7cf1321f79d6/approve",
+      "expected": 404,
+      "passed": true
+    },
+    {
+      "route": "/api/mcp/proposals/b401a4b0-956c-494f-a9d2-7cf1321f79d6/reject",
+      "expected": 404,
+      "passed": true
+    },
+    {
+      "route": "/api/mcp/proposals/b401a4b0-956c-494f-a9d2-7cf1321f79d6/approve",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "name": "Server persisted approval and audit with correct owner",
+      "passed": true
+    },
+    {
+      "route": "/api/mcp/proposals/b401a4b0-956c-494f-a9d2-7cf1321f79d6/approve",
+      "expected": 400,
+      "passed": true
+    },
+    {
+      "route": "/api/mcp/proposals/efed1b66-e03f-4339-be80-30908ddb5ffe/reject",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "name": "MCP propose_daily_plan persisted server proposal and audit",
+      "passed": true
+    },
+    {
+      "name": "MCP propose_schedule_update persisted server proposal and audit",
+      "passed": true
+    },
+    {
+      "name": "MCP propose_roadmap_update persisted server proposal and audit",
+      "passed": true
+    },
+    {
+      "route": "/api/deadlines/854e2189-7138-432e-b5be-bcf869677e29/plan/draft",
+      "expected": 404,
+      "passed": true
+    },
+    {
+      "route": "/api/deadlines/854e2189-7138-432e-b5be-bcf869677e29/plan/draft",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "route": "/api/deadlines/854e2189-7138-432e-b5be-bcf869677e29/plan/apply",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "route": "/api/deadlines/854e2189-7138-432e-b5be-bcf869677e29/plan/apply",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "route": "/api/mcp/proposals/63ab7cd9-c35a-4ecb-a845-06e5a07940f3/approve",
+      "expected": 404,
+      "passed": true
+    },
+    {
+      "route": "/api/mcp/proposals/63ab7cd9-c35a-4ecb-a845-06e5a07940f3/reject",
+      "expected": 404,
+      "passed": true
+    },
+    {
+      "route": "/api/mcp/proposals/63ab7cd9-c35a-4ecb-a845-06e5a07940f3/approve",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "name": "Server persisted approval and audit with correct owner",
+      "passed": true
+    },
+    {
+      "route": "/api/mcp/proposals/63ab7cd9-c35a-4ecb-a845-06e5a07940f3/approve",
+      "expected": 400,
+      "passed": true
+    },
+    {
+      "route": "/api/mcp/proposals/af270bc8-4c85-4be2-a3d2-3a07802b534d/reject",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "name": "MCP propose_daily_plan persisted server proposal and audit",
+      "passed": true
+    },
+    {
+      "name": "MCP propose_schedule_update persisted server proposal and audit",
+      "passed": true
+    },
+    {
+      "name": "MCP propose_roadmap_update persisted server proposal and audit",
+      "passed": true
+    }
+  ]
+}

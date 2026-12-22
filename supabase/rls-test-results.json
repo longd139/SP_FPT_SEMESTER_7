@@ -1,0 +1,1303 @@
+{
+  "project": "kktbggtksdulwgemmccp",
+  "run": "8160cc3d-abfa-40a2-ab5b-03a79db9ac13",
+  "checkedAt": "2026-12-22T15:11:54.262Z",
+  "accounts": [
+    {
+      "label": "A",
+      "id": "35f582b8-c261-4d81-a396-0c09a396aa49"
+    },
+    {
+      "label": "B",
+      "id": "d07e5d5e-1106-4acc-8967-20b59a52d6d0"
+    }
+  ],
+  "priorInterruptedChecks": [
+    {
+      "name": "B: FK notes.daily_plan_id rejects other owner: unexpected error : TypeError: fetch failed\n\n'' !== '23503'\n",
+      "passed": false
+    }
+  ],
+  "results": [
+    {
+      "name": "Auth API login A",
+      "passed": true
+    },
+    {
+      "name": "Auth API login B",
+      "passed": true
+    },
+    {
+      "name": "A: created fixtures for all 18 tables",
+      "passed": true
+    },
+    {
+      "name": "B: created fixtures for all 18 tables",
+      "passed": true
+    },
+    {
+      "name": "A: own read profiles",
+      "passed": true
+    },
+    {
+      "name": "B: cross read profiles",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked profiles (A)",
+      "passed": true
+    },
+    {
+      "name": "B: cross update profiles",
+      "passed": true
+    },
+    {
+      "name": "B: cross delete profiles",
+      "passed": true
+    },
+    {
+      "name": "A: own update profiles",
+      "passed": true
+    },
+    {
+      "name": "A: cannot reassign profiles",
+      "passed": true
+    },
+    {
+      "name": "A: own read courses",
+      "passed": true
+    },
+    {
+      "name": "B: cross read courses",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked courses (A)",
+      "passed": true
+    },
+    {
+      "name": "B: cross update courses",
+      "passed": true
+    },
+    {
+      "name": "B: cross delete courses",
+      "passed": true
+    },
+    {
+      "name": "A: own update courses",
+      "passed": true
+    },
+    {
+      "name": "A: cannot reassign courses",
+      "passed": true
+    },
+    {
+      "name": "A: cannot insert as B courses",
+      "passed": true
+    },
+    {
+      "name": "A: own read daily_plans",
+      "passed": true
+    },
+    {
+      "name": "B: cross read daily_plans",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked daily_plans (A)",
+      "passed": true
+    },
+    {
+      "name": "B: cross update daily_plans",
+      "passed": true
+    },
+    {
+      "name": "B: cross delete daily_plans",
+      "passed": true
+    },
+    {
+      "name": "A: own update daily_plans",
+      "passed": true
+    },
+    {
+      "name": "A: cannot reassign daily_plans",
+      "passed": true
+    },
+    {
+      "name": "A: cannot insert as B daily_plans",
+      "passed": true
+    },
+    {
+      "name": "A: own read roadmap_items",
+      "passed": true
+    },
+    {
+      "name": "B: cross read roadmap_items",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked roadmap_items (A)",
+      "passed": true
+    },
+    {
+      "name": "B: cross update roadmap_items",
+      "passed": true
+    },
+    {
+      "name": "B: cross delete roadmap_items",
+      "passed": true
+    },
+    {
+      "name": "A: own update roadmap_items",
+      "passed": true
+    },
+    {
+      "name": "A: cannot reassign roadmap_items",
+      "passed": true
+    },
+    {
+      "name": "A: cannot insert as B roadmap_items",
+      "passed": true
+    },
+    {
+      "name": "A: own read materials",
+      "passed": true
+    },
+    {
+      "name": "B: cross read materials",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked materials (A)",
+      "passed": true
+    },
+    {
+      "name": "B: cross update materials",
+      "passed": true
+    },
+    {
+      "name": "B: cross delete materials",
+      "passed": true
+    },
+    {
+      "name": "A: own update materials",
+      "passed": true
+    },
+    {
+      "name": "A: cannot reassign materials",
+      "passed": true
+    },
+    {
+      "name": "A: cannot insert as B materials",
+      "passed": true
+    },
+    {
+      "name": "A: own read grade_items",
+      "passed": true
+    },
+    {
+      "name": "B: cross read grade_items",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked grade_items (A)",
+      "passed": true
+    },
+    {
+      "name": "B: cross update grade_items",
+      "passed": true
+    },
+    {
+      "name": "B: cross delete grade_items",
+      "passed": true
+    },
+    {
+      "name": "A: own update grade_items",
+      "passed": true
+    },
+    {
+      "name": "A: cannot reassign grade_items",
+      "passed": true
+    },
+    {
+      "name": "A: cannot insert as B grade_items",
+      "passed": true
+    },
+    {
+      "name": "A: own read deadlines",
+      "passed": true
+    },
+    {
+      "name": "B: cross read deadlines",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked deadlines (A)",
+      "passed": true
+    },
+    {
+      "name": "B: cross update deadlines",
+      "passed": true
+    },
+    {
+      "name": "B: cross delete deadlines",
+      "passed": true
+    },
+    {
+      "name": "A: own update deadlines",
+      "passed": true
+    },
+    {
+      "name": "A: cannot reassign deadlines",
+      "passed": true
+    },
+    {
+      "name": "A: cannot insert as B deadlines",
+      "passed": true
+    },
+    {
+      "name": "A: own read deadline_phases",
+      "passed": true
+    },
+    {
+      "name": "B: cross read deadline_phases",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked deadline_phases (A)",
+      "passed": true
+    },
+    {
+      "name": "B: cross update deadline_phases",
+      "passed": true
+    },
+    {
+      "name": "B: cross delete deadline_phases",
+      "passed": true
+    },
+    {
+      "name": "A: own update deadline_phases",
+      "passed": true
+    },
+    {
+      "name": "A: cannot reassign deadline_phases",
+      "passed": true
+    },
+    {
+      "name": "A: cannot insert as B deadline_phases",
+      "passed": true
+    },
+    {
+      "name": "A: own read deadline_tasks",
+      "passed": true
+    },
+    {
+      "name": "B: cross read deadline_tasks",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked deadline_tasks (A)",
+      "passed": true
+    },
+    {
+      "name": "B: cross update deadline_tasks",
+      "passed": true
+    },
+    {
+      "name": "B: cross delete deadline_tasks",
+      "passed": true
+    },
+    {
+      "name": "A: own update deadline_tasks",
+      "passed": true
+    },
+    {
+      "name": "A: cannot reassign deadline_tasks",
+      "passed": true
+    },
+    {
+      "name": "A: cannot insert as B deadline_tasks",
+      "passed": true
+    },
+    {
+      "name": "A: own read schedule_events",
+      "passed": true
+    },
+    {
+      "name": "B: cross read schedule_events",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked schedule_events (A)",
+      "passed": true
+    },
+    {
+      "name": "B: cross update schedule_events",
+      "passed": true
+    },
+    {
+      "name": "B: cross delete schedule_events",
+      "passed": true
+    },
+    {
+      "name": "A: own update schedule_events",
+      "passed": true
+    },
+    {
+      "name": "A: cannot reassign schedule_events",
+      "passed": true
+    },
+    {
+      "name": "A: cannot insert as B schedule_events",
+      "passed": true
+    },
+    {
+      "name": "A: own read roadmap_sessions",
+      "passed": true
+    },
+    {
+      "name": "B: cross read roadmap_sessions",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked roadmap_sessions (A)",
+      "passed": true
+    },
+    {
+      "name": "B: cross update roadmap_sessions",
+      "passed": true
+    },
+    {
+      "name": "B: cross delete roadmap_sessions",
+      "passed": true
+    },
+    {
+      "name": "A: own update roadmap_sessions",
+      "passed": true
+    },
+    {
+      "name": "A: cannot reassign roadmap_sessions",
+      "passed": true
+    },
+    {
+      "name": "A: cannot insert as B roadmap_sessions",
+      "passed": true
+    },
+    {
+      "name": "A: own read notes",
+      "passed": true
+    },
+    {
+      "name": "B: cross read notes",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked notes (A)",
+      "passed": true
+    },
+    {
+      "name": "B: cross update notes",
+      "passed": true
+    },
+    {
+      "name": "B: cross delete notes",
+      "passed": true
+    },
+    {
+      "name": "A: own update notes",
+      "passed": true
+    },
+    {
+      "name": "A: cannot reassign notes",
+      "passed": true
+    },
+    {
+      "name": "A: cannot insert as B notes",
+      "passed": true
+    },
+    {
+      "name": "A: own read practice_exams",
+      "passed": true
+    },
+    {
+      "name": "B: cross read practice_exams",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked practice_exams (A)",
+      "passed": true
+    },
+    {
+      "name": "B: cross update practice_exams",
+      "passed": true
+    },
+    {
+      "name": "B: cross delete practice_exams",
+      "passed": true
+    },
+    {
+      "name": "A: own update practice_exams",
+      "passed": true
+    },
+    {
+      "name": "A: cannot reassign practice_exams",
+      "passed": true
+    },
+    {
+      "name": "A: cannot insert as B practice_exams",
+      "passed": true
+    },
+    {
+      "name": "A: own read practice_attempts",
+      "passed": true
+    },
+    {
+      "name": "B: cross read practice_attempts",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked practice_attempts (A)",
+      "passed": true
+    },
+    {
+      "name": "B: cross update practice_attempts",
+      "passed": true
+    },
+    {
+      "name": "B: cross delete practice_attempts",
+      "passed": true
+    },
+    {
+      "name": "A: own update practice_attempts",
+      "passed": true
+    },
+    {
+      "name": "A: cannot reassign practice_attempts",
+      "passed": true
+    },
+    {
+      "name": "A: cannot insert as B practice_attempts",
+      "passed": true
+    },
+    {
+      "name": "A: own read daily_motivation_quotes",
+      "passed": true
+    },
+    {
+      "name": "B: cross read daily_motivation_quotes",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked daily_motivation_quotes (A)",
+      "passed": true
+    },
+    {
+      "name": "B: cross update daily_motivation_quotes",
+      "passed": true
+    },
+    {
+      "name": "B: cross delete daily_motivation_quotes",
+      "passed": true
+    },
+    {
+      "name": "A: cannot insert as B daily_motivation_quotes",
+      "passed": true
+    },
+    {
+      "name": "A: own read mcp_proposals",
+      "passed": true
+    },
+    {
+      "name": "B: cross read mcp_proposals",
+      "passed": true
+    },
+    {
+      "name": "A: cannot forge mcp_proposals",
+      "passed": true
+    },
+    {
+      "name": "A: cannot change protected state mcp_proposals",
+      "passed": true
+    },
+    {
+      "name": "A: cannot delete mcp_proposals",
+      "passed": true
+    },
+    {
+      "name": "anon cannot read mcp_proposals (A)",
+      "passed": true
+    },
+    {
+      "name": "A: own read mcp_audit_logs",
+      "passed": true
+    },
+    {
+      "name": "B: cross read mcp_audit_logs",
+      "passed": true
+    },
+    {
+      "name": "A: cannot forge mcp_audit_logs",
+      "passed": true
+    },
+    {
+      "name": "A: cannot change protected state mcp_audit_logs",
+      "passed": true
+    },
+    {
+      "name": "A: cannot delete mcp_audit_logs",
+      "passed": true
+    },
+    {
+      "name": "anon cannot read mcp_audit_logs (A)",
+      "passed": true
+    },
+    {
+      "name": "A: own read deadline_plan_drafts",
+      "passed": true
+    },
+    {
+      "name": "B: cross read deadline_plan_drafts",
+      "passed": true
+    },
+    {
+      "name": "A: cannot forge deadline_plan_drafts",
+      "passed": true
+    },
+    {
+      "name": "A: cannot change protected state deadline_plan_drafts",
+      "passed": true
+    },
+    {
+      "name": "A: cannot delete deadline_plan_drafts",
+      "passed": true
+    },
+    {
+      "name": "anon cannot read deadline_plan_drafts (A)",
+      "passed": true
+    },
+    {
+      "name": "A: FK roadmap_items.course_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "A: FK materials.course_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "A: FK schedule_events.course_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "A: FK daily_plans.course_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "A: FK notes.course_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "A: FK notes.daily_plan_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "A: FK grade_items.course_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "A: FK practice_exams.course_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "A: FK practice_attempts.exam_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "A: FK roadmap_sessions.roadmap_item_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "A: FK roadmap_sessions.course_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "A: FK roadmap_sessions.schedule_event_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "A: FK deadlines.course_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "A: FK deadline_phases.deadline_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "A: FK deadline_tasks.deadline_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "A: FK deadline_tasks.phase_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "A: FK deadline_plan_drafts.deadline_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "A: FK schedule_events.deadline_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "A: FK schedule_events.deadline_task_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "A: PostgREST embedded relationships",
+      "passed": true
+    },
+    {
+      "name": "A: Storage own access / cross download, sign and upload blocked",
+      "passed": true
+    },
+    {
+      "name": "A: CASCADE preserved",
+      "passed": true
+    },
+    {
+      "name": "A: own delete and SET NULL retain ownership",
+      "passed": true
+    },
+    {
+      "name": "B: own read profiles",
+      "passed": true
+    },
+    {
+      "name": "A: cross read profiles",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked profiles (B)",
+      "passed": true
+    },
+    {
+      "name": "A: cross update profiles",
+      "passed": true
+    },
+    {
+      "name": "A: cross delete profiles",
+      "passed": true
+    },
+    {
+      "name": "B: own update profiles",
+      "passed": true
+    },
+    {
+      "name": "B: cannot reassign profiles",
+      "passed": true
+    },
+    {
+      "name": "B: own read courses",
+      "passed": true
+    },
+    {
+      "name": "A: cross read courses",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked courses (B)",
+      "passed": true
+    },
+    {
+      "name": "A: cross update courses",
+      "passed": true
+    },
+    {
+      "name": "A: cross delete courses",
+      "passed": true
+    },
+    {
+      "name": "B: own update courses",
+      "passed": true
+    },
+    {
+      "name": "B: cannot reassign courses",
+      "passed": true
+    },
+    {
+      "name": "B: cannot insert as A courses",
+      "passed": true
+    },
+    {
+      "name": "B: own read daily_plans",
+      "passed": true
+    },
+    {
+      "name": "A: cross read daily_plans",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked daily_plans (B)",
+      "passed": true
+    },
+    {
+      "name": "A: cross update daily_plans",
+      "passed": true
+    },
+    {
+      "name": "A: cross delete daily_plans",
+      "passed": true
+    },
+    {
+      "name": "B: own update daily_plans",
+      "passed": true
+    },
+    {
+      "name": "B: cannot reassign daily_plans",
+      "passed": true
+    },
+    {
+      "name": "B: cannot insert as A daily_plans",
+      "passed": true
+    },
+    {
+      "name": "B: own read roadmap_items",
+      "passed": true
+    },
+    {
+      "name": "A: cross read roadmap_items",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked roadmap_items (B)",
+      "passed": true
+    },
+    {
+      "name": "A: cross update roadmap_items",
+      "passed": true
+    },
+    {
+      "name": "A: cross delete roadmap_items",
+      "passed": true
+    },
+    {
+      "name": "B: own update roadmap_items",
+      "passed": true
+    },
+    {
+      "name": "B: cannot reassign roadmap_items",
+      "passed": true
+    },
+    {
+      "name": "B: cannot insert as A roadmap_items",
+      "passed": true
+    },
+    {
+      "name": "B: own read materials",
+      "passed": true
+    },
+    {
+      "name": "A: cross read materials",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked materials (B)",
+      "passed": true
+    },
+    {
+      "name": "A: cross update materials",
+      "passed": true
+    },
+    {
+      "name": "A: cross delete materials",
+      "passed": true
+    },
+    {
+      "name": "B: own update materials",
+      "passed": true
+    },
+    {
+      "name": "B: cannot reassign materials",
+      "passed": true
+    },
+    {
+      "name": "B: cannot insert as A materials",
+      "passed": true
+    },
+    {
+      "name": "B: own read grade_items",
+      "passed": true
+    },
+    {
+      "name": "A: cross read grade_items",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked grade_items (B)",
+      "passed": true
+    },
+    {
+      "name": "A: cross update grade_items",
+      "passed": true
+    },
+    {
+      "name": "A: cross delete grade_items",
+      "passed": true
+    },
+    {
+      "name": "B: own update grade_items",
+      "passed": true
+    },
+    {
+      "name": "B: cannot reassign grade_items",
+      "passed": true
+    },
+    {
+      "name": "B: cannot insert as A grade_items",
+      "passed": true
+    },
+    {
+      "name": "B: own read deadlines",
+      "passed": true
+    },
+    {
+      "name": "A: cross read deadlines",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked deadlines (B)",
+      "passed": true
+    },
+    {
+      "name": "A: cross update deadlines",
+      "passed": true
+    },
+    {
+      "name": "A: cross delete deadlines",
+      "passed": true
+    },
+    {
+      "name": "B: own update deadlines",
+      "passed": true
+    },
+    {
+      "name": "B: cannot reassign deadlines",
+      "passed": true
+    },
+    {
+      "name": "B: cannot insert as A deadlines",
+      "passed": true
+    },
+    {
+      "name": "B: own read deadline_phases",
+      "passed": true
+    },
+    {
+      "name": "A: cross read deadline_phases",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked deadline_phases (B)",
+      "passed": true
+    },
+    {
+      "name": "A: cross update deadline_phases",
+      "passed": true
+    },
+    {
+      "name": "A: cross delete deadline_phases",
+      "passed": true
+    },
+    {
+      "name": "B: own update deadline_phases",
+      "passed": true
+    },
+    {
+      "name": "B: cannot reassign deadline_phases",
+      "passed": true
+    },
+    {
+      "name": "B: cannot insert as A deadline_phases",
+      "passed": true
+    },
+    {
+      "name": "B: own read deadline_tasks",
+      "passed": true
+    },
+    {
+      "name": "A: cross read deadline_tasks",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked deadline_tasks (B)",
+      "passed": true
+    },
+    {
+      "name": "A: cross update deadline_tasks",
+      "passed": true
+    },
+    {
+      "name": "A: cross delete deadline_tasks",
+      "passed": true
+    },
+    {
+      "name": "B: own update deadline_tasks",
+      "passed": true
+    },
+    {
+      "name": "B: cannot reassign deadline_tasks",
+      "passed": true
+    },
+    {
+      "name": "B: cannot insert as A deadline_tasks",
+      "passed": true
+    },
+    {
+      "name": "B: own read schedule_events",
+      "passed": true
+    },
+    {
+      "name": "A: cross read schedule_events",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked schedule_events (B)",
+      "passed": true
+    },
+    {
+      "name": "A: cross update schedule_events",
+      "passed": true
+    },
+    {
+      "name": "A: cross delete schedule_events",
+      "passed": true
+    },
+    {
+      "name": "B: own update schedule_events",
+      "passed": true
+    },
+    {
+      "name": "B: cannot reassign schedule_events",
+      "passed": true
+    },
+    {
+      "name": "B: cannot insert as A schedule_events",
+      "passed": true
+    },
+    {
+      "name": "B: own read roadmap_sessions",
+      "passed": true
+    },
+    {
+      "name": "A: cross read roadmap_sessions",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked roadmap_sessions (B)",
+      "passed": true
+    },
+    {
+      "name": "A: cross update roadmap_sessions",
+      "passed": true
+    },
+    {
+      "name": "A: cross delete roadmap_sessions",
+      "passed": true
+    },
+    {
+      "name": "B: own update roadmap_sessions",
+      "passed": true
+    },
+    {
+      "name": "B: cannot reassign roadmap_sessions",
+      "passed": true
+    },
+    {
+      "name": "B: cannot insert as A roadmap_sessions",
+      "passed": true
+    },
+    {
+      "name": "B: own read notes",
+      "passed": true
+    },
+    {
+      "name": "A: cross read notes",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked notes (B)",
+      "passed": true
+    },
+    {
+      "name": "A: cross update notes",
+      "passed": true
+    },
+    {
+      "name": "A: cross delete notes",
+      "passed": true
+    },
+    {
+      "name": "B: own update notes",
+      "passed": true
+    },
+    {
+      "name": "B: cannot reassign notes",
+      "passed": true
+    },
+    {
+      "name": "B: cannot insert as A notes",
+      "passed": true
+    },
+    {
+      "name": "B: own read practice_exams",
+      "passed": true
+    },
+    {
+      "name": "A: cross read practice_exams",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked practice_exams (B)",
+      "passed": true
+    },
+    {
+      "name": "A: cross update practice_exams",
+      "passed": true
+    },
+    {
+      "name": "A: cross delete practice_exams",
+      "passed": true
+    },
+    {
+      "name": "B: own update practice_exams",
+      "passed": true
+    },
+    {
+      "name": "B: cannot reassign practice_exams",
+      "passed": true
+    },
+    {
+      "name": "B: cannot insert as A practice_exams",
+      "passed": true
+    },
+    {
+      "name": "B: own read practice_attempts",
+      "passed": true
+    },
+    {
+      "name": "A: cross read practice_attempts",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked practice_attempts (B)",
+      "passed": true
+    },
+    {
+      "name": "A: cross update practice_attempts",
+      "passed": true
+    },
+    {
+      "name": "A: cross delete practice_attempts",
+      "passed": true
+    },
+    {
+      "name": "B: own update practice_attempts",
+      "passed": true
+    },
+    {
+      "name": "B: cannot reassign practice_attempts",
+      "passed": true
+    },
+    {
+      "name": "B: cannot insert as A practice_attempts",
+      "passed": true
+    },
+    {
+      "name": "B: own read daily_motivation_quotes",
+      "passed": true
+    },
+    {
+      "name": "A: cross read daily_motivation_quotes",
+      "passed": true
+    },
+    {
+      "name": "anon read blocked daily_motivation_quotes (B)",
+      "passed": true
+    },
+    {
+      "name": "A: cross update daily_motivation_quotes",
+      "passed": true
+    },
+    {
+      "name": "A: cross delete daily_motivation_quotes",
+      "passed": true
+    },
+    {
+      "name": "B: cannot insert as A daily_motivation_quotes",
+      "passed": true
+    },
+    {
+      "name": "B: own read mcp_proposals",
+      "passed": true
+    },
+    {
+      "name": "A: cross read mcp_proposals",
+      "passed": true
+    },
+    {
+      "name": "B: cannot forge mcp_proposals",
+      "passed": true
+    },
+    {
+      "name": "B: cannot change protected state mcp_proposals",
+      "passed": true
+    },
+    {
+      "name": "B: cannot delete mcp_proposals",
+      "passed": true
+    },
+    {
+      "name": "anon cannot read mcp_proposals (B)",
+      "passed": true
+    },
+    {
+      "name": "B: own read mcp_audit_logs",
+      "passed": true
+    },
+    {
+      "name": "A: cross read mcp_audit_logs",
+      "passed": true
+    },
+    {
+      "name": "B: cannot forge mcp_audit_logs",
+      "passed": true
+    },
+    {
+      "name": "B: cannot change protected state mcp_audit_logs",
+      "passed": true
+    },
+    {
+      "name": "B: cannot delete mcp_audit_logs",
+      "passed": true
+    },
+    {
+      "name": "anon cannot read mcp_audit_logs (B)",
+      "passed": true
+    },
+    {
+      "name": "B: own read deadline_plan_drafts",
+      "passed": true
+    },
+    {
+      "name": "A: cross read deadline_plan_drafts",
+      "passed": true
+    },
+    {
+      "name": "B: cannot forge deadline_plan_drafts",
+      "passed": true
+    },
+    {
+      "name": "B: cannot change protected state deadline_plan_drafts",
+      "passed": true
+    },
+    {
+      "name": "B: cannot delete deadline_plan_drafts",
+      "passed": true
+    },
+    {
+      "name": "anon cannot read deadline_plan_drafts (B)",
+      "passed": true
+    },
+    {
+      "name": "B: FK roadmap_items.course_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "B: FK materials.course_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "B: FK schedule_events.course_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "B: FK daily_plans.course_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "B: FK notes.course_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "B: FK notes.daily_plan_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "B: FK grade_items.course_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "B: FK practice_exams.course_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "B: FK practice_attempts.exam_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "B: FK roadmap_sessions.roadmap_item_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "B: FK roadmap_sessions.course_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "B: FK roadmap_sessions.schedule_event_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "B: FK deadlines.course_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "B: FK deadline_phases.deadline_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "B: FK deadline_tasks.deadline_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "B: FK deadline_tasks.phase_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "B: FK deadline_plan_drafts.deadline_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "B: FK schedule_events.deadline_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "B: FK schedule_events.deadline_task_id rejects other owner",
+      "passed": true
+    },
+    {
+      "name": "B: PostgREST embedded relationships",
+      "passed": true
+    },
+    {
+      "name": "B: Storage own access / cross download, sign and upload blocked",
+      "passed": true
+    },
+    {
+      "name": "B: CASCADE preserved",
+      "passed": true
+    },
+    {
+      "name": "B: own delete and SET NULL retain ownership",
+      "passed": true
+    }
+  ]
+}

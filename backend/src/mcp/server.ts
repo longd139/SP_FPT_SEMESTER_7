@@ -1,3 +1,4 @@
+import { workflowTable } from '../lib/workflowStore.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { z } from 'zod';
@@ -145,8 +146,7 @@ export function createUserMcpServer(userId: string, supabase: SupabaseClient): M
         tasks: args.tasks.slice(0, 3).map((title, idx) => ({ id: `mcp-${idx + 1}`, title, done: false })),
       };
 
-      const { data: proposal, error } = await supabase
-        .from('mcp_proposals')
+      const { data: proposal, error } = await workflowTable(userId, 'mcp_proposals')
         .insert({
           user_id: userId,
           proposal_type: 'daily_plan',
@@ -161,7 +161,7 @@ export function createUserMcpServer(userId: string, supabase: SupabaseClient): M
 
       if (error) throw new Error(error.message);
 
-      await supabase.from('mcp_audit_logs').insert({
+      const { error: auditError } = await workflowTable(userId, 'mcp_audit_logs').insert({
         user_id: userId,
         action: 'proposal_created',
         entity_type: 'mcp_proposals',
@@ -169,6 +169,7 @@ export function createUserMcpServer(userId: string, supabase: SupabaseClient): M
         changes: payload,
         actor: 'chatgpt_mcp',
       });
+      if (auditError) throw new Error(auditError.message);
 
       return {
         content: [
@@ -222,8 +223,7 @@ export function createUserMcpServer(userId: string, supabase: SupabaseClient): M
         description: args.description ?? '',
       };
 
-      const { data: proposal, error } = await supabase
-        .from('mcp_proposals')
+      const { data: proposal, error } = await workflowTable(userId, 'mcp_proposals')
         .insert({
           user_id: userId,
           proposal_type: 'schedule_update',
@@ -238,7 +238,7 @@ export function createUserMcpServer(userId: string, supabase: SupabaseClient): M
 
       if (error) throw new Error(error.message);
 
-      await supabase.from('mcp_audit_logs').insert({
+      const { error: auditError } = await workflowTable(userId, 'mcp_audit_logs').insert({
         user_id: userId,
         action: 'proposal_created',
         entity_type: 'mcp_proposals',
@@ -246,6 +246,7 @@ export function createUserMcpServer(userId: string, supabase: SupabaseClient): M
         changes: payload,
         actor: 'chatgpt_mcp',
       });
+      if (auditError) throw new Error(auditError.message);
 
       return {
         content: [
@@ -287,8 +288,7 @@ export function createUserMcpServer(userId: string, supabase: SupabaseClient): M
         deliverable: args.deliverable,
       };
 
-      const { data: proposal, error } = await supabase
-        .from('mcp_proposals')
+      const { data: proposal, error } = await workflowTable(userId, 'mcp_proposals')
         .insert({
           user_id: userId,
           proposal_type: 'roadmap_update',
@@ -303,7 +303,7 @@ export function createUserMcpServer(userId: string, supabase: SupabaseClient): M
 
       if (error) throw new Error(error.message);
 
-      await supabase.from('mcp_audit_logs').insert({
+      const { error: auditError } = await workflowTable(userId, 'mcp_audit_logs').insert({
         user_id: userId,
         action: 'proposal_created',
         entity_type: 'mcp_proposals',
@@ -311,6 +311,7 @@ export function createUserMcpServer(userId: string, supabase: SupabaseClient): M
         changes: payload,
         actor: 'chatgpt_mcp',
       });
+      if (auditError) throw new Error(auditError.message);
 
       return {
         content: [
